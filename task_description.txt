@@ -1,0 +1,211 @@
+Task description
+
+Target website for entertainment section: https://ekantipur.com/entertainment
+Target website for cartoon section: https://ekantipur.com/cartoon
+
+Create a Playwright automation script in Python that performs the following:
+
+Task 1 - Extract entertainment news
+Navigate to the Entertainment (मनो रञन) section and extract the top 5 news articles with the
+following data points:
+    FIELD     DESCRIPTION
+    title     The headline/title of the news article
+    image_url URL of the post/thumbnail image (full URL)
+    category  The category/section label (e.g. मनोरञन, बलिउड)
+    author    Author name (if available; use null if not found)
+
+Task 2 - Extract cartoon of the day
+Locate and extract the "Cartoon of the Day" (व्यंग्यचि त्र) section with:
+
+FIELD DESCRIPTION
+title The cartoon's title or caption
+image_url Direct URL to the cartoon image
+author The cartoonist's name
+
+Task 3 - Expected output format
+Save your extracted data as a JSON file named output.json with the following structure:
+OUTPUT.JSON
+{
+    "entertainment_news": [
+        {
+        "title": "Article headline here",
+        "image_url": "https://...",
+        "category": "मनोरञन",
+        "author": "Author Name"
+        },
+        {
+        "title": "Second article headline",
+        "image_url": "https://...",
+        "category": "बलिउड",
+        "author": null
+        }
+    ],
+    "cartoon_of_the_day": {
+        "title": "Cartoon title",
+        "image_url": "https://...",
+        "author": "Cartoonist Name"
+    }
+}
+
+Helpful Playwright methods
+Here are some Playwright methods you will likely need:
+    # Navigation
+    page.goto("https://example.com")
+    page.click("a.nav-link")
+    # Waiting for elements
+    page.wait_for_selector(".article-card")
+    page.wait_for_load_state("networkidle")
+    # Selecting elements
+    elements = page.query_selector_all(".news-item") # Multiple elements
+    element = page.query_selector(".single-item") # Single element
+    # Extracting data from single element
+    text = element.text_content()
+    href = element.get_attribute("href")
+    src = element.query_selector("img").get_attribute("src")
+    # Looping through elements
+    cards = page.query_selector_all(".news-card")
+    for card in cards:
+    title = card.query_selector("h2").text_content()
+    image = card.query_selector("img").get_attribute("src")
+    # Handling missing elements safely
+    author_el = card.query_selector(".author")
+    author_name = author_el.text_content() if author_el else None
+    # Using locators (recommended approach)
+    page.locator(".news-card").first.click()
+    titles = page.locator(".news-card h2").all_text_contents()
+
+Important tips:
+01 Inspect the website first: Use browser DevTools (F12) to understand the HTML structure before writing code.
+02 Start simple: Get one piece of data working before extracting everything.
+03 Use headless=False: Watch the browser to debug issues visually.
+04 Handle Nepali text: The site uses Devanagari script. Use ensure_ascii=False when writing JSON.
+05 Check for lazy loading: Some images load dynamically. You may need to scroll or wait.
+06 Test incrementally: Use print() statements to verify each extraction step.
+07 Use try/except blocks: Wrap element access in error handling for robustness.
+08 No hardcoded data: Every value in output.json must come from the live page.
+
+Review
+Read the diff before you accept it. On a scraper, these are the things that are wrong most often,
+and they are the things we look at first when we read your submission:
+1. Did it use data-src before src ? Lazy-loaded images put a placeholder in src . Take src and every image URL will be identical and
+wrong.
+2. Are image and article URLs absolute?
+Relative paths like /uploads/x.jpg need urljoin against the page URL.
+3. Does a missing element return None instead of crashing? Not every card has an author. el.text_content() if el else None .
+4. Did it invent a selector? Agents produce confident, plausible, non-existent class names. Every selector should be one you saw in
+DevTools.
+5. Is anything hardcoded? A category or title string written into the code rather than read from the page is an automatic fail.
+6. Is Nepali text written correctly? json.dump(..., ensure_ascii=False) , or you get escape sequences instead of Devanagari.
+7. Does it wait for content before reading it? wait_for_selector on something real, not a fixed sleep .
+If you find one of these in your agent's output and fix it, say so in your recording. Catching your
+own tools being wrong is the single most useful thing you can show us.
+
+Plan mode: 
+First, Read the 'task_description.html' (see below for file content). The existing file is @src/ekantipur_scraper/scrapper.py.
+
+Understand the whole task first:
+1. Summarize all the requirements: pages, data to extract, JSON keys, output file, file names, and any other deliverables.
+2. Break it into steps in the order we should build them.
+
+I'll provide the DevTools selectors in the prompt. Provide the summary and step list only, then wait.
+
+<file_content path="task_description.html">
+Task description
+
+Target website for entertainment section: https://ekantipur.com/entertainment
+Target website for cartoon section: https://ekantipur.com/cartoon
+
+Create a Playwright automation script in Python that performs the following:
+
+Task 1 - Extract entertainment news
+Navigate to the Entertainment (मनो रञन) section and extract the top 5 news articles with the
+following data points:
+    FIELD     DESCRIPTION
+    title     The headline/title of the news article
+    image_url URL of the post/thumbnail image (full URL)
+    category  The category/section label (e.g. मनोरञन, बलिउड)
+    author    Author name (if available; use null if not found)
+
+Task 2 - Extract cartoon of the day
+Locate and extract the "Cartoon of the Day" (व्यंग्यचि त्र) section with:
+
+FIELD DESCRIPTION
+title The cartoon's title or caption
+image_url Direct URL to the cartoon image
+author The cartoonist's name
+
+Task 3 - Expected output format
+Save your extracted data as a JSON file named output.json with the following structure:
+OUTPUT.JSON
+{
+    "entertainment_news": [
+        {
+        "title": "Article headline here",
+        "image_url": "https://...",
+        "category": "मनोरञन",
+        "author": "Author Name"
+        },
+        {
+        "title": "Second article headline",
+        "image_url": "https://...",
+        "category": "बलिउड",
+        "author": null
+        }
+    ],
+    "cartoon_of_the_day": {
+        "title": "Cartoon title",
+        "image_url": "https://...",
+        "author": "Cartoonist Name"
+    }
+}
+
+Helpful Playwright methods
+Here are some Playwright methods you will likely need:
+    # Navigation
+    page.goto("https://example.com")
+    page.click("a.nav-link")
+    # Waiting for elements
+    page.wait_for_selector(".article-card")
+    page.wait_for_load_state("networkidle")
+    # Selecting elements
+    elements = page.query_selector_all(".news-item") # Multiple elements
+    element = page.query_selector(".single-item") # Single element
+    # Extracting data from single element
+    text = element.text_content()
+    href = element.get_attribute("href")
+    src = element.query_selector("img").get_attribute("src")
+    # Looping through elements
+    cards = page.query_selector_all(".news-card")
+    for card in cards:
+    title = card.query_selector("h2").text_content()
+    image = card.query_selector("img").get_attribute("src")
+    # Handling missing elements safely
+    author_el = card.query_selector(".author")
+    author_name = author_el.text_content() if author_el else None
+    # Using locators (recommended approach)
+    page.locator(".news-card").first.click()
+    titles = page.locator(".news-card h2").all_text_contents()
+
+Important tips:
+01 Inspect the website first: Use browser DevTools (F12) to understand the HTML structure before writing code.
+02 Start simple: Get one piece of data working before extracting everything.
+03 Use headless=False: Watch the browser to debug issues visually.
+04 Handle Nepali text: The site uses Devanagari script. Use ensure_ascii=False when writing JSON.
+05 Check for lazy loading: Some images load dynamically. You may need to scroll or wait.
+06 Test incrementally: Use print() statements to verify each extraction step.
+07 Use try/except blocks: Wrap element access in error handling for robustness.
+08 No hardcoded data: Every value in output.json must come from the live page.
+
+Note on cartoon title and author (from my DevTools inspection):
+- The caption in div.cartoon-description p has the format "<title> - <author>".
+  Some cartoons have no author, so the caption is only "<title> -" or "<title>".
+- title = the text before the " - " separator, with any trailing " -" removed.
+- author = the text after the " - " separator. If there is nothing after it, or
+  no separator, author = null.
+- Do not use the image alt text for the author. It is inconsistent. Do not use
+  any hardcoded name.
+- Split only on the first " - ", so a title that contains a hyphen still works.
+
+Fix this in scrapper.py:
+1. Remove the hardcoded "मनोरञ्जन". If the category element is missing, use None.
+

@@ -1,0 +1,39 @@
+{
+    "entertainment_news": [
+        {
+            "title": "पात्र, चरित्र र अभिनयले रमाइलो ‘सिन्दुरे जात्रा’",
+            "image_url": "https://assets-cdn-api.ekantipur.com/thumb.php?src=https://assets-cdn.ekantipur.com/uploads/source/news/kantipur/2026/third-party/sindure-jatra2-12122026071618-1000x0.jpg&w=701&h=0",
+            "category": "मनोरञ्जन",
+            "author": "समर्पण श्री"
+        },
+        {
+            "title": "‘डेनी डेन्जरस’लाई ‘शार्क ट्यांक नेपाल'बाट १ करोड",
+            "image_url": "https://assets-cdn-api.ekantipur.com/thumb.php?src=https://assets-cdn.ekantipur.com/uploads/source/news/kantipur/2026/third-party/danny-dangerous-poster-1-12122026061602-1000x0.jpg&w=701&h=0",
+            "category": "मनोरञ्जन",
+            "author": "कान्तिपुर संवाददाता"
+        },
+        {
+            "title": "‘ज्युँदो मान्छे’ यमलोक पुगेपछि...",
+            "image_url": "https://assets-cdn-api.ekantipur.com/thumb.php?src=https://assets-cdn.ekantipur.com/uploads/source/news/kantipur/2026/entertainment/jyundomanchhe21-12122026044131-1000x0.jpg&w=701&h=0",
+            "category": "मनोरञ्जन",
+            "author": "रमेशकुमार पौडेल"
+        },
+        {
+            "title": "एन्जेलिना जोली २० वर्षपछि भारतमा, वाराणसीमा गरिन् पूजाआजा",
+            "image_url": "https://assets-cdn-api.ekantipur.com/thumb.php?src=https://assets-cdn.ekantipur.com/uploads/source/news/kantipur/2026/third-party/angelina-jolie-india-b45dd6f94a2148b6a256e43b41bb5f951-11122026061917-1000x0.jpg&w=701&h=0",
+            "category": "मनोरञ्जन",
+            "author": "कान्तिपुर संवाददाता"
+        },
+        {
+            "title": "वुमन अफ द वर्ल्ड फेस्टिभल : जहाँ महिलाले सुनाउनेछन् आफ्ना कथा",
+            "image_url": "https://assets-cdn-api.ekantipur.com/thumb.php?src=https://assets-cdn.ekantipur.com/uploads/source/news/kantipur/2026/third-party/thumb-10122026120743-1000x0.jpg&w=701&h=0",
+            "category": "मनोरञ्जन",
+            "author": "भूमिका श्रेष्ठ"
+        }
+    ],
+    "cartoon_of_the_day": {
+        "title": "गजब छ बा!",
+        "image_url": "https://assets-cdn.ekantipur.com/uploads/source/news/kantipur/2022/third-party/editorial-cartoon-20830518-0492026061237-1000x0.jpg",
+        "author": null
+    }
+}
