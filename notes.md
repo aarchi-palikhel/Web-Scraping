@@ -19,7 +19,9 @@ I inspected both pages in DevTools before writing any code.
 ## 2. What I asked the AI
 
 Tool: Cline in VS Code, with the Gemini 3.8 Flash model. I used Plan mode first, then Act mode one step at a time.
+Note: task_description.txt contains information about practical task, and ekantipur_src.html contains the markup collected from the Ekantipur site.
 
+Prompts:
 1. Read @/task_description.txt  and @/ekantipur_src.html . Summarize the requirements and give a short step plan. Don't write code yet.
 
 2. Plan approved. Implement step 2: Implement Entertainment News Scrapper.
