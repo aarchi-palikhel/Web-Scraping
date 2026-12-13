@@ -2,7 +2,7 @@
 
 ## 1. Selectors I found
 
-I inspected both pages in DevTools before writing any code. The site has no data attributes, so the selectors are class-based.
+I inspected both pages in DevTools before writing any code.
 
 **Entertainment page** (`https://ekantipur.com/entertainment`)
 - Article card: `div.category-inner-wrapper`

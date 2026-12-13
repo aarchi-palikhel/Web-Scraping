@@ -33,7 +33,7 @@ def get_entertainment_articles(page, url="https://ekantipur.com/entertainment"):
             author_el = card.query_selector("div.author-name a")
             author = author_el.text_content().strip() if author_el else None
 
-            # Read data-src before src because lazy-loaded images put a placeholder in src
+            # Read data-src before src for lazy-loaded images, and extract direct image from thumb.php "src" param
             img_el = card.query_selector("div.category-image img")
             image_url = None
             if img_el:
@@ -138,7 +138,7 @@ def main() -> None:
     print("==========================================\n")
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
+        browser = p.chromium.launch(headless=True)
         page = browser.new_page()
 
         # Task 1: Extract entertainment news wrapped in try/except so one failure doesn't stop the other
